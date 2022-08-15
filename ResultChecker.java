@@ -1,16 +1,16 @@
 
 public class ResultChecker {
-private boolean[] result;
+    private boolean[] result;
 	private BTree[] fuentes;
 	private BTree file;
 
-	public ResultCheker(int n, BTree[] fuentes, BTree file){
+	public ResultChecker(int n, BTree[] fuentes, BTree file){
           result = new boolean[n];
           this.fuentes = fuentes;
           this.file = file;
     }
 
-	public void compareFiles(int n){
+	public void compareFiles(int[] n){
            for(int x: n)
                  matchFiles(fuentes[x], file, x);
     }
