@@ -51,7 +51,7 @@ public class PlagiarismChecker {
             System.out.println("Archivo no encontrado");
         }
         
-        ResultChecker result = new ResultChecker();
+        ResultChecker result = new ResultChecker(textFiles.length,textFiles,textToChecker);
         // Retornar resultados del sistema (obligatorio)
         return result;
     }
@@ -72,5 +72,8 @@ public class PlagiarismChecker {
 
     public BST<String>[] getTextFiles() {
         return this.textFiles;
+    }
+    public BST<String> getTextToChecker() {
+        return this.textToChecker;
     }
 }
