@@ -1,4 +1,4 @@
-package datastructures;
+package datastructures.queue;
 
 import java.util.NoSuchElementException;
 
@@ -59,6 +59,13 @@ public class QueueLink<E> implements TDAQueue<E>{
 		if(head == null)
 			throw new NoSuchElementException();
 		return poll();
+	}
+	public int size() {
+		int size = 0;
+		for(Node<E> tmp = this.head; tmp != null; tmp = tmp.getNext()){
+			size++;
+		}
+		return size;
 	}
 
 	/**

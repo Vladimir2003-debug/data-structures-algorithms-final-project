@@ -1,10 +1,14 @@
 import java.io.FileNotFoundException;
 import java.io.FileReader;
-import datastructures.*;
+import datastructures.binarytree.*;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class PlagiarismChecker {
-    public QueueLink<String> textFiles = new QueueLink<String>();
- 
+    public BST<String>[] textFiles; 
+    public BST<String> textToChecker;
+    
     /*
      * @param paths: Rutas de los archivos que forman la BD.
      * 
@@ -13,23 +17,21 @@ public class PlagiarismChecker {
     public boolean loadFiles(String[] paths) {
         // Llenar las estructuras (recomendado)
         // Lectura del archivo (recomendado)
-        String text = "";
+        textFiles = (BST[])new Object[paths.length];
         try{
             Scanner fileIn;
-            for(String path : paths) {
-                fileIn = new Scanner(new FileReader(path));
+            for(int i = 0; i<paths.length; i++) {
+                if(paths[i] == null) continue;
+                fileIn = new Scanner(new FileReader(paths[i]));
                 
-                while(fileIn.hasNextLine()) {
-                    text += fileIn.nextLine() + "\n";
-                }
-                textFiles.add(text);
-                text = "";
+                textFiles[i] = inputTreeText(fileIn);
                 fileIn.close();
             }
         } catch(FileNotFoundException e){ 
             System.out.println("No se pudo cargar los archivos " + e);
             return false;
         }
+
         return false;
     }
 
@@ -39,8 +41,36 @@ public class PlagiarismChecker {
      * @return : Resultados del sistema de deteccion de plagio.
      */
     public ResultChecker verifyPlagiarism(String path) {
-        ResultChecker result = null;
+        textToChecker = new BST<String>();
+        try {
+            Scanner fileIn;
+            fileIn = new Scanner(new FileReader(path));
+            textToChecker= inputTreeText(fileIn);
+            fileIn.close();
+        } catch(FileNotFoundException e) {
+            System.out.println("Archivo no encontrado");
+        }
+        
+        ResultChecker result = new ResultChecker();
         // Retornar resultados del sistema (obligatorio)
         return result;
+    }
+    public BST<String> inputTreeText(Scanner fileIn) {
+        BST<String> text = new BST<String>();
+        String line;
+        
+        while(fileIn.hasNextLine()){
+            line = fileIn.nextLine();
+            Pattern pattern = Pattern.compile("<.*></.*>");
+            Matcher matcher = pattern.matcher(line);
+            boolean matchFound = matcher.find();
+            if(!matchFound)  
+                text.insert(line);
+        }
+        return text;
+    }
+
+    public BST<String>[] getTextFiles() {
+        return this.textFiles;
     }
 }

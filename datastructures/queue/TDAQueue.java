@@ -1,4 +1,5 @@
-package datastructures;
+package datastructures.queue;
+
 public interface TDAQueue<E> {
 	
 	/**
