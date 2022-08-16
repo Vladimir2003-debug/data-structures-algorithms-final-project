@@ -20,7 +20,5 @@ public class Main {
         }
 
         pc.loadFiles(paths);
-        ResultChecker results = pc.verifyPlagiarism(pathFile);
-        System.out.println(results);
     }
 }
